@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artisan Crab · หน้าร้าน</title>
+<meta name="description" content="Artisan Crab — คีย์แคปเรซินทำมือ สั่งซื้อผ่าน IG/TikTok">
+<link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+
+<header class="shop-header">
+  <img src="assets/crab_logo.png" alt="Artisan Crab" class="shop-logo">
+</header>
+
+<section class="shop-intro">
+  <h1>งานเรซินทำมือ ทีละชิ้นด้วยใจ</h1>
+  <p>
+    Artisan Crab คือแบรนด์คีย์แคปเรซินทำมือ ทุกชิ้นหล่อ ขัด และลงสีเองทีละชิ้น
+    ไม่มีโรงงาน ไม่มีการผลิตจำนวนมาก — เลือกลายที่ชอบแล้วทักหาเราได้เลยค่ะ
+  </p>
+</section>
+
+<div class="shop-order-note">
+  📦 ตอนนี้สั่งซื้อผ่าน <strong>Instagram</strong> หรือ <strong>TikTok</strong> ก่อนนะคะ
+  (LINE Official Account กำลังจะตามมาเร็ว ๆ นี้)
+</div>
+
+<main class="shop-products">
+  <h2 class="shop-section-title">รายการสินค้า</h2>
+  <div id="shopProductGrid" class="shop-product-grid"></div>
+  <div id="shopEmpty" class="shop-empty" style="display:none;">
+    ยังไม่มีสินค้าให้แสดงตอนนี้ค่ะ กลับมาดูใหม่เร็ว ๆ นี้นะคะ
+  </div>
+  <div id="shopLoading" class="shop-empty">กำลังโหลดสินค้า...</div>
+</main>
+
+<footer class="shop-footer">
+  © Artisan Crab · Handmade Resin Keycaps
+</footer>
+
+<script type="module" src="js/firebase-config.js"></script>
+<script type="module" src="js/shop.js"></script>
+</body>
+</html>

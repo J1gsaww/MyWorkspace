@@ -1292,8 +1292,10 @@ function renderTownHallCalendar(){
       <div class="cal-cell-chips">
       ${todayInstances.map(inst=>{
         const board = BOARDS[inst.boardKey];
-        const color = board.colors[inst.task] || '#999';
-        return `<div class="cal-chip ${inst.overdue?'overdue':''}" draggable="true" style="background:${color}" data-id="${inst.cardId}" data-task="${escapeHtml(inst.task)}" data-board="${inst.boardKey}" title="${escapeHtml(inst.topic)} — ${escapeHtml(inst.source)}/${escapeHtml(inst.boardLabel)} — Task: ${escapeHtml(inst.task)} — Current: ${escapeHtml(inst.currentStatus)}${inst.overdue?' — เลยกำหนด':''}">
+        const color = board.categoryOptions
+          ? (CATEGORY_COLORS[inst.category] || '#999')
+          : (board.colors[inst.task] || '#999');
+        return `<div class="cal-chip ${inst.overdue?'overdue':''}" draggable="true" style="background:${color}" data-id="${inst.cardId}" data-task="${escapeHtml(inst.task)}" data-board="${inst.boardKey}" title="${escapeHtml(inst.topic)} — ${escapeHtml(inst.source)}/${escapeHtml(inst.boardLabel)} — Task: ${escapeHtml(inst.task)} — Current: ${escapeHtml(inst.currentStatus)}${inst.category?' — Category: '+escapeHtml(inst.category):''}${inst.overdue?' — เลยกำหนด':''}">
           <div class="cal-chip-topic">${escapeHtml(inst.topic)}</div>
           <div class="cal-chip-status-row"><span class="cal-chip-status">Task: ${escapeHtml(inst.task)}</span></div>
           <div class="cal-chip-status-row">

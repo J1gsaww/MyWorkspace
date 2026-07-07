@@ -1020,6 +1020,7 @@ function getCardTaskInstances(board){
           topic: c.topic,
           task,
           currentStatus: c.status,
+          category: c.category,
           date,
           overdue: (task === c.status) && !board.terminal.includes(c.status) && daysUntilDue(date) < 0
         });
@@ -1170,8 +1171,10 @@ function renderCalendar(board){
       <div class="cal-daynum">${cell.day}</div>
       <div class="cal-cell-chips">
       ${todayInstances.map(inst=>{
-        const color = board.colors[inst.task] || '#999';
-        return `<div class="cal-chip ${inst.overdue?'overdue':''}" draggable="true" style="background:${color}" data-id="${inst.cardId}" data-task="${escapeHtml(inst.task)}" data-board="${board.key}" title="${escapeHtml(inst.topic)} — Task: ${escapeHtml(inst.task)} — Current Status: ${escapeHtml(inst.currentStatus)}${inst.overdue?' — เลยกำหนด':''}">
+        const color = board.categoryOptions
+          ? (CATEGORY_COLORS[inst.category] || '#999')
+          : (board.colors[inst.task] || '#999');
+        return `<div class="cal-chip ${inst.overdue?'overdue':''}" draggable="true" style="background:${color}" data-id="${inst.cardId}" data-task="${escapeHtml(inst.task)}" data-board="${board.key}" title="${escapeHtml(inst.topic)} — Task: ${escapeHtml(inst.task)} — Current Status: ${escapeHtml(inst.currentStatus)}${inst.category?' — Category: '+escapeHtml(inst.category):''}${inst.overdue?' — เลยกำหนด':''}">
           <div class="cal-chip-topic">${escapeHtml(inst.topic)}</div>
           <div class="cal-chip-status-row"><span class="cal-chip-status">Task: ${escapeHtml(inst.task)}</span></div>
           <div class="cal-chip-status-row">

@@ -579,12 +579,12 @@ const BOARDS = {
   workflow: {
     key: 'workflow',
     storageKey: 'artisancrab_workflow_cards_v1',
-    statuses: ["Backlog","To Do","Modeling","Coloring/Preparation","Pressure Pot","Done","On Hold","Cancelled"],
+    statuses: ["Backlog","To Do","Modeling","Printing","Coloring/Preparation","Pressure Pot","Done","On Hold","Cancelled"],
     terminal: ["Done","On Hold","Cancelled"],
     completeStatus: "Done",
     excludeDueDateStatuses: ["On Hold","Cancelled"],
     colors: {
-      "Backlog":"#9B8B78","To Do":"#FDBD31","Modeling":"#FB7562","Coloring/Preparation":"#C97B4E",
+      "Backlog":"#9B8B78","To Do":"#FDBD31","Modeling":"#FB7562","Printing":"#D98C4A","Coloring/Preparation":"#C97B4E",
       "Pressure Pot":"#7C6A55","Done":"#6B8F71","On Hold":"#B0A28C","Cancelled":"#8A7A6E"
     },
     cards: [], calDate: new Date(), listFilters: { status:'all', from:'', to:'' }, listPage: 1,

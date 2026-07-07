@@ -105,6 +105,7 @@ function initAuthUI(){
       townHallScreen.style.display = 'none';
       appRoot.style.display = 'block';
       document.body.classList.remove('jigsaw-theme','freelance-theme');
+      if(typeof window.showPage === 'function') window.showPage('home');
     });
   }
   if(backToTownHallBtn){
